@@ -9,11 +9,25 @@ template_state:
   maintenance_changelog:
     kettle-jem/template:
     - ".github/workflows/coverage.yml"
+    - ".github/workflows/current.yml"
+    - ".github/workflows/dep-heads.yml"
+    - ".github/workflows/heads.yml"
+    - ".github/workflows/jruby-10.0.yml"
+    - ".github/workflows/jruby.yml"
+    - ".github/workflows/platforms.yml"
     - ".simplecov"
     - ".structuredmerge/kettle-jem.yml"
+    - AGENTS.md
     - Appraisals
+    - CODE_OF_CONDUCT.md
+    - CONTRIBUTING.md
+    - FUNDING.md
     - Gemfile
+    - LICENSE.md
+    - README.md
+    - RUBOCOP.md
     - Rakefile
+    - SECURITY.md
     - gemfiles/modular/changelog.gemfile
     - gemfiles/modular/coverage.gemfile
     - gemfiles/modular/coverage_local.gemfile

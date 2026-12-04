@@ -1,4 +1,13 @@
 {
+  "- documentation (3)\n- other (6)": [
+    {
+      "file": "CHANGELOG.md",
+      "lines": [
+        29,
+        95
+      ]
+    }
+  ],
   "- label: \"7.1\"\nslug: \"7_1\"": [
     {
       "file": ".structuredmerge/kettle-jem.yml",

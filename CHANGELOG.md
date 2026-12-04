@@ -22,18 +22,32 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- [kc] kettle-jem/prepare: updated 14 project files since the last release:
-  - dependencies (14)
-
-- [kc] kettle-jem/template: updated 15 project files since the last release:
+- [kc] kettle-jem/template: updated 24 project files since the last release:
   - code and tests (1)
-  - dependencies (12)
+  - configuration (1)
+  - dependencies (20)
   - other (1)
   - workflows (1)
+
+- kettle-jem-template-20261203-002 - Updated `CODE_OF_CONDUCT.md` and README
+  badges from Contributor Covenant 2.1 to Contributor Covenant 3.0.
+- kettle-jem-template-20261203-004 - Development Gemfiles now pass
+  `relative_paths: true` to `nomono` (`>= 1.1.20`) so sibling `Gemfile.lock`
+  PATH remotes stay relative and checkout-independent.
+- kettle-jem-template-20261203-006 - Trimmed generated `AGENTS.md` to ~4k
+  characters by removing duplicate sections, a hardcoded local path, and
+  IDE-specific tool names.
+- kettle-jem-template-20261203-007 - Split non-Linux CI lanes (macOS and
+  Windows) out of `.github/workflows/current.yml` into `.github/workflows/platforms.yml`
+  (with `fail-fast: false` and `Jitujoshi71/soft-fail`) so macOS runner starvation does not turn the Current MRI badge red.
 
 ### Deprecated
 
 ### Removed
+
+- kettle-jem-template-20261203-005 - Removed retired Tidelift funding links
+  and badges; `SECURITY.md` now directs vulnerability reports to GitHub Private
+  Vulnerability Reporting.
 
 ### Fixed
 

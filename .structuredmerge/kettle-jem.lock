@@ -8,44 +8,7 @@ template_state:
     last_entry_date: '2026-12-04'
   maintenance_changelog:
     kettle-jem/template:
-    - ".github/workflows/coverage.yml"
-    - ".github/workflows/current.yml"
-    - ".github/workflows/dep-heads.yml"
-    - ".github/workflows/heads.yml"
-    - ".github/workflows/jruby-10.0.yml"
-    - ".github/workflows/jruby.yml"
-    - ".github/workflows/platforms.yml"
-    - ".simplecov"
-    - ".structuredmerge/kettle-jem.yml"
-    - AGENTS.md
-    - Appraisals
-    - CODE_OF_CONDUCT.md
-    - CONTRIBUTING.md
-    - FUNDING.md
-    - Gemfile
-    - LICENSE.md
-    - README.md
-    - RUBOCOP.md
-    - Rakefile
-    - SECURITY.md
-    - gemfiles/modular/changelog.gemfile
-    - gemfiles/modular/coverage.gemfile
-    - gemfiles/modular/coverage_local.gemfile
-    - gemfiles/modular/debug.gemfile
-    - gemfiles/modular/documentation.gemfile
-    - gemfiles/modular/documentation_local.gemfile
-    - gemfiles/modular/optional.gemfile
-    - gemfiles/modular/rspec.gemfile
-    - gemfiles/modular/rspec_junit_formatter/r3.2/v0.6.gemfile
-    - gemfiles/modular/rspec_junit_formatter/r3.3/v0.8.gemfile
-    - gemfiles/modular/rspec_junit_formatter/r3/v0.8.gemfile
-    - gemfiles/modular/rspec_junit_formatter/r4/v0.8.gemfile
-    - gemfiles/modular/style.gemfile
-    - gemfiles/modular/style_local.gemfile
-    - gemfiles/modular/templating.gemfile
-    - gemfiles/modular/templating_local.gemfile
-    - gemfiles/modular/x_std_libs.gemfile
-    - sanitize_email.gemspec
+    - ".rubocop_gradual.lock"
   checksums:
     ".aiignore.example": 48a5dfdd93afd1a15fdce39cc28ca9920263f00018b0968ab031fa744521e5ce
     ".config/mise/env.sh": aeea5a2ab489ba6e5467ae8de6e386ec8c8fe4ff31a044e69d0cd6a092dd6654
@@ -68,44 +31,44 @@ template_state:
     ".github/copilot_instructions.md.example": f5c5791df013e89e170fd436379b14e251d0ff4cb6b330a6d961e80c9071f2d3
     ".github/dependabot.yml.example": db84d1c13f64100d2f48212c022f0d985e9061ca76c36d82e7057fd845ecd528
     ".github/workflows/auto-assign.yml.example": fb81ee2c7a015385483188a58fd0f35692c20af45477bd486642b6b8c95ab1aa
-    ".github/workflows/coverage.yml.example": 1ee12d138b1ccce82a3322be9bdca116277a79b56910f0776b4182f3d38546c9
-    ".github/workflows/current.yml.example": 39fd50d02b7a746465edb5e93c06141935149838db5321736d263baa9caf6713
+    ".github/workflows/coverage.yml.example": 2f41433f2de9a4e8caecdf4babd74104120d705fee99ed10566af0d003b9e55e
+    ".github/workflows/current.yml.example": a99de5581aba82875da0c28acd5f3575488ed3f2442a0d2053ac79658e625671
     ".github/workflows/dep-heads.yml.example": 0134b3da50f20d699122f3952813d827030e8200a99648321a567847fc4b0477
     ".github/workflows/dependency-review.yml.example": a9dab5b6e06866f1eee6374949d73a8fc1e7edb91647eeb6c69abea517a68ae4
     ".github/workflows/discord-notifier.yml.example": 930aa40db57bccbad360dee2affefcb2cb149efe8ea4c095bf7e82810319d01a
     ".github/workflows/framework-ci.yml.example": b47a757c91d8e326feb0015bb70991182416317a82b3cb35eb83de35cc0a3e2b
-    ".github/workflows/heads.yml.example": b82a0d0ff3b2bde67c48a9ed282024c994043a78dd1a638fdf24ad655883f450
-    ".github/workflows/jruby-10.0.yml.example": 6871199a1aaad0c8cffa165c959b4c4a81b6f90bbc55e8668adbb569e7ecc83c
-    ".github/workflows/jruby-9.1.yml.example": 8c4c82d47eca5b6ec618fe40e43b50ae67324822563c70d854cdd870c99d6ce8
-    ".github/workflows/jruby-9.2.yml.example": 588b7a409450c8540e207b9d044d74fb9e76c3f8c37854f027d636bf3c8c7752
-    ".github/workflows/jruby-9.3.yml.example": c88566942c2026c6517252bb91ef28e87ca514ed96e093be29232b5bed864111
-    ".github/workflows/jruby-9.4.yml.example": 85c8174fdf4afaa239982158c062e300505edec7b17e93ef8f57cd971a24e15b
-    ".github/workflows/jruby.yml.example": 7bd354b40672f6820bdf4295b2db6ba48710eb328254c6bcd4db491243400d3b
+    ".github/workflows/heads.yml.example": decff4b767096190edcc0bdad46d118e62b6c80c128862edc92521b1339290cb
+    ".github/workflows/jruby-10.0.yml.example": 3eee1e27eb1fdd6bb0294f5c503688a8100b31b10f90cba93ced31f1bf9390b0
+    ".github/workflows/jruby-9.1.yml.example": 0bd3f48eb2824db35be3b216bf2de3517b265f01fe12cb4ae69209314e601e87
+    ".github/workflows/jruby-9.2.yml.example": 4ea98babd1eb2e68e9c829761bdde7fabf964f9c88e1a693ab01b90432dc55ca
+    ".github/workflows/jruby-9.3.yml.example": fcb14eec2ac6c0a438604a0672ada4f4d193f7ebae511317dc7e6df5748d1d40
+    ".github/workflows/jruby-9.4.yml.example": dc1a442046c1587a8d803603e0824acd506d473b65c08269e00e16300230a802
+    ".github/workflows/jruby.yml.example": 6da779a6f8659b929664803a1ea6c690fc9efda92515f0afe6e99fbd089c8535
     ".github/workflows/license-eye.yml.example": 879a5e6baf41fae1b2e1a44591a632f56e426992988499956cb7636820b3fb99
     ".github/workflows/locked_deps.yml.example": 8c062f635a8e2eac7919156e90625cd38751a6f97dc32245490b196d60a5fa47
     ".github/workflows/opencollective.yml.example": 89966cd1370a1e2fd9a20659d86b7aefd084cd9f6d851011861a44e206678a86
     ".github/workflows/perf-comment.yml.example": 3b651ceeaef294fbb81ee6a38de1c54dfd4c56495cd0a69d8fb98bb405217ff9
     ".github/workflows/perf.yml.example": 3df361c76ecfb697acfb9082560d11200cc48c9ca0527b11566619786edcf3a3
-    ".github/workflows/platforms.yml.example": a533eff793a09d3b803592fa20043c817ee31988af2710f14f175de2fb5e1b19
-    ".github/workflows/ruby-2.3.yml.example": dda62f7d99cb5d6f72d5644df7880fab8d6138cb1b75e9f5825af05d57de2c4e
-    ".github/workflows/ruby-2.4.yml.example": ce793d999cae95fc559a35d2d4987d7b311bacb7a20b5448b83754adb11f6e83
-    ".github/workflows/ruby-2.5.yml.example": 1306d74dadd0666a002f175c0ed65324b76e9c56fff35d9609634db700f4ac5e
-    ".github/workflows/ruby-2.6.yml.example": 042c0191a45a3e882bd8566c7be83828f0a7943cf806ad161f2d190a30e577d0
-    ".github/workflows/ruby-2.7.yml.example": f3f2f4864274ee151a90c9caa25024e640f0f06ec8d9c14e003d1d3b85116dc9
-    ".github/workflows/ruby-3.0.yml.example": b556a4dd7f155d2b1f49ee11e89423a8c6ba4e80bf0b9aec80ca25ee32d6105d
-    ".github/workflows/ruby-3.1.yml.example": 7aa90d41ba9deb12217099807ac8d93c82da5c7494a077a76b30963c9b35a298
-    ".github/workflows/ruby-3.2.yml.example": a9e9fe51b854ff66f651c26e0eaca3361e87794fcab69423fb449ad1569e3aac
-    ".github/workflows/ruby-3.3.yml.example": 57b869f7d1055662bdc2ff6c444d60be4554f1224542c2ab9cf502c4cd128d5e
-    ".github/workflows/ruby-3.4.yml.example": c470371423047d744069bcb0c438c16873a82257be50f4302e4375f1cce8e9cb
-    ".github/workflows/style.yml.example": 0f95286b9f203363a1fc6807ff7de76b4cd41ea016b4c3bc7c1913d767083f02
-    ".github/workflows/templating.yml.example": 4a11c4a80ffb808d7423d05e39f28fcf4bafbadc20aa9160f2b42cc4b58a7f49
-    ".github/workflows/truffle.yml.example": 3e0533732732643aa7631882496553c83905239f6277af3b96a154ffbeeb910a
+    ".github/workflows/platforms.yml.example": df12271f721aad8579deef022867f6665bc3798aece5d68615c3357b1766a7f3
+    ".github/workflows/ruby-2.3.yml.example": 9093c8a6682a606d63f5366edd489d53cf79549aefccef1412ca2dcd725233dd
+    ".github/workflows/ruby-2.4.yml.example": 2069be1e481bddbd3e1d375d525adebb85a104a0f0d8cade9793ae10da9678c1
+    ".github/workflows/ruby-2.5.yml.example": 7503e17491f33f801784d555b44f0c912794d722e9638d6f2b504825dcde4d8f
+    ".github/workflows/ruby-2.6.yml.example": ea7aa78dbc1df316b1b1e415d0320ac41dbf9fc45433725f3a03988e72ca4de7
+    ".github/workflows/ruby-2.7.yml.example": 2974f60231773283f66d851e06122d816249796d0050bef61703416d8503e94e
+    ".github/workflows/ruby-3.0.yml.example": c1f20a3ee12a9f4c17b815878e74acdc65436dbb1014cbf33c575c13c2173389
+    ".github/workflows/ruby-3.1.yml.example": b3bff4800359789463d0a7171a4ed1ce74ff94bbb73f221c6ec554452d309bf4
+    ".github/workflows/ruby-3.2.yml.example": 7f6094a2304ba4bc443d2f0bdfb913c1baaab284e9ce4c6effb29bce0798c562
+    ".github/workflows/ruby-3.3.yml.example": 78043d7b9c8e6e84bc490bf2439d8e488b2dda9ea3441f4c305f7e4abeca8894
+    ".github/workflows/ruby-3.4.yml.example": f8f65c13cc8ff9f13d1bf95306dfdc3b6263c2d1429f19edd4cbd5f45e9970f6
+    ".github/workflows/style.yml.example": e8261aa8823db2b2f8a2890ad4b8929aeaea9c38e94a4465d54db394f83a7928
+    ".github/workflows/templating.yml.example": c2da755460d47434f76a8aa19b6ebd6dc698c8cf9934a0ed50fd20c99f9198e9
+    ".github/workflows/truffle.yml.example": 84e6b6a222b59170dc93140604601a400fcc83d34a943a6ac21d3559c28b68f2
     ".github/workflows/truffleruby-22.3.yml.example": 69d01c10d0ad4e648eebf47071d7f3ab7236e5a8ac399a9f35333e158ae8ddd5
     ".github/workflows/truffleruby-23.1.yml.example": 70ef3de66887d5618c2d9b9086da4f334c387880ff1c1269ffb3e0a9329f8e7f
-    ".github/workflows/truffleruby-24.2.yml.example": d20d39b0c6951a26346a2878c67d5df7a604132872e4d7c6a13c6c0a7f498cda
-    ".github/workflows/truffleruby-25.0.yml.example": 8b2cd777daf7196928cf6009e37a639a0651e1fdf26dd9492db95b63ac92e5a6
-    ".github/workflows/truffleruby-33.0.yml.example": 9c1c97e604010238b58136c68b0c81b3002ffca72bef9f285ff5b5fc5a9d0d10
-    ".github/workflows/unlocked_deps.yml.example": 4b5fe03d3500bcfb9903e19f694f89e486f5e5f5d7e7350221e4e04afb355b25
+    ".github/workflows/truffleruby-24.2.yml.example": 97aae7b5602e1296132f6c07cc8dd5114e5a7093cbee088e6d881a1ce3a12ab0
+    ".github/workflows/truffleruby-25.0.yml.example": 39714cd38760620972e91fd85db70cc0b0f45a94d31044fff4e9ac3ad2261c51
+    ".github/workflows/truffleruby-33.0.yml.example": 759ea8acd09f4fe91c98850ebf09836c2ca3abeef3907ea2d7ba06533289f1a4
+    ".github/workflows/unlocked_deps.yml.example": 95cd98e441927a4ff23e677431018e744be1426e1eed66141ef844eb1147d9e2
     ".gitignore.example": c15b9dca3951972fa683edb53a3082a77def1735a81c14e2b3be9d739cd8b8ae
     ".gitlab-ci.yml.example": ef64afa9855ebb59bbc87446fa9533238d3ce180966ceb19649a7f165715b92b
     ".idea/.gitignore.example": b44a5aa16bf9fe5635558af347454b05a76d600084308a9f43d4d0b54789ecab
@@ -363,15 +326,15 @@ files:
   ".github/workflows/coverage.yml":
     recipe: template_source_application_github_workflows_coverage_yml
     action: write
-    dest_sha256: b0181a2648f6acd295f462fa89926d4b2ddfff7060499dcd5fde84b692ca3eea
-    input_fingerprint: a1fb1e670220d44f72588898e77d581158c292928ab2b3f0348fd22b14b9ac4d
+    dest_sha256: 578feec49786d4901c16c50911a4e11e4bbaf474052097dbccc29c753b186d22
+    input_fingerprint: bfe232bfc7abd36adf594dcb428f05c8f85851264eff8e39eef30e84c00115d4
     template_sources:
     - ".github/workflows/coverage.yml.example"
   ".github/workflows/current.yml":
     recipe: template_source_application_github_workflows_current_yml
     action: write
-    dest_sha256: dd2ca3c6c28dd92728ea2d287c4807f72bf1a7ece619962d3e80b69ad1b2f175
-    input_fingerprint: bdeb26868dd1c7d2c4939b4ee6b8cde3ed1ebe9abecd20d687f089bfa2dc1da4
+    dest_sha256: 49e55b0a0243bb864f9ddf123bf2dc7e81e69524e47dcedb5d2312345477eb0d
+    input_fingerprint: 4a587dbc608572f315cd3c53589981bf54d2ed1afe8aeaac6141e25f608b4104
     template_sources:
     - ".github/workflows/current.yml.example"
   ".github/workflows/dep-heads.yml":
@@ -391,22 +354,22 @@ files:
   ".github/workflows/heads.yml":
     recipe: template_source_application_github_workflows_heads_yml
     action: write
-    dest_sha256: dbc4d6448b746ff89d5bb1ff80c7b35175d0c13983cd713b49f56a01f601d021
-    input_fingerprint: '0739ff37d827bbaa9d207e461592bdc4cd35de77209ed789d61c690a298b6d11'
+    dest_sha256: 5e94c8fe034cc4c6615efb28912fd8feaffe13c8953ae67feab3a045be98a58a
+    input_fingerprint: 80618d4f0df1cdfcb6c23546a62149eab0552d753b4a889f8524d6f8442cf6ec
     template_sources:
     - ".github/workflows/heads.yml.example"
   ".github/workflows/jruby-10.0.yml":
     recipe: template_source_application_github_workflows_jruby_10_0_yml
     action: write
-    dest_sha256: 3cfaa8b3ca2fb206c004406d2de3bf8f6db9d59a6eec94fa51c7ff1f267716dc
-    input_fingerprint: 27cc6f602833ed4f6dcaebe1336f716a1689d1aef085e949bab037849a06a6dc
+    dest_sha256: 908b33d02770b351926e14fce8ef83b1d921c4259c91f4f8998b9d576cb5d44e
+    input_fingerprint: f2da3f320b555f211f7cebadf4c4845e6d88f246de33b6c94643c2dda744ae0d
     template_sources:
     - ".github/workflows/jruby-10.0.yml.example"
   ".github/workflows/jruby.yml":
     recipe: template_source_application_github_workflows_jruby_yml
     action: write
-    dest_sha256: e95f49efb5969d7d824202e33a6c3b51ac61e985d1b84cbe1acf8cf1c11cc161
-    input_fingerprint: bd29e0bb0d2b6eecfa49175fb19637476c89d77e7e10c7cc56f151fb4f9a5fb4
+    dest_sha256: 7ee9974a4d30a1630038aeae415813861964a37535ba6d879af9866a8ba5c454
+    input_fingerprint: 0a1d3f5e73ad543d8ad2b6e3131843596f33d85590c79885efffffd02228a7a0
     template_sources:
     - ".github/workflows/jruby.yml.example"
   ".github/workflows/license-eye.yml":
@@ -433,106 +396,106 @@ files:
   ".github/workflows/platforms.yml":
     recipe: template_source_application_github_workflows_platforms_yml
     action: write
-    dest_sha256: 8ceff627a91b1b40bd8e396a4b66a471b9f433d1cc06e88ca5eb57e61930a375
-    input_fingerprint: 89b7550befaedcb3c769a8a8a02e77fa60eed82843efe40d3e86fe165400b061
+    dest_sha256: '029aba879fac0ebdf5870580db85fdf766b120a6bc760121d7fd4ef324e3f75a'
+    input_fingerprint: 0ce7a5955983f2ff99ac525018735ab0d18eb27c1cac0ed51dac10b033f6eee2
     template_sources:
     - ".github/workflows/platforms.yml.example"
   ".github/workflows/ruby-2.4.yml":
     recipe: template_source_application_github_workflows_ruby_2_4_yml
     action: write
-    dest_sha256: af84d0c4a2ea9372442cce4791358bb0892da486ee170fafe11288a3024aebf6
-    input_fingerprint: f5031bff5a5bbef886eafec57adbcdc4cabfb0ffdd3dc3532c401542345f0f1f
+    dest_sha256: 39ba848c865bbcf519ed3ed88120f71e8ffe84cfadf41c0ed8f0ecb933c50974
+    input_fingerprint: 22f013a7be46c894610072e69e7758161ed4a24173fdae866955b07876ca59d7
     template_sources:
     - ".github/workflows/ruby-2.4.yml.example"
   ".github/workflows/ruby-2.5.yml":
     recipe: template_source_application_github_workflows_ruby_2_5_yml
     action: write
-    dest_sha256: adfe7a12feda51e9edb268799fe3e64204d5671cda8b972e03e1b71c5bd82146
-    input_fingerprint: 85ffbec2b81235622e5c60a10a94a75aae41902f2fe05ca6e4263fc8da8d5cd1
+    dest_sha256: fed9e0f6fdac8468e04d5b368bd3ca13e167910324e9e783c9f2f6505d348aa5
+    input_fingerprint: 3920e77db99732b337d88e5f77b169292acc76b6248c795168672e97077ffc4d
     template_sources:
     - ".github/workflows/ruby-2.5.yml.example"
   ".github/workflows/ruby-2.6.yml":
     recipe: template_source_application_github_workflows_ruby_2_6_yml
     action: write
-    dest_sha256: '084c6b2f01c23f62a0094a9af0a6cb49d6730b5e7be823a6d83856b51bb4edbc'
-    input_fingerprint: 3081a9f05971ea6a3b919d0d4fc1268e847bf78b699c13866c322e7305a791f0
+    dest_sha256: d49fc15b2722f4c7318a7a451de96df6144cbc04d78604a9efe0de63f3b08c37
+    input_fingerprint: 6e1a63e1196218a92a991d6e1f1fdc9c0c69e3a63bb3d2c57b6c97e5c9fe47e2
     template_sources:
     - ".github/workflows/ruby-2.6.yml.example"
   ".github/workflows/ruby-2.7.yml":
     recipe: template_source_application_github_workflows_ruby_2_7_yml
     action: write
-    dest_sha256: 533ec305c4a46d34083fd1b02700d0d9febd4925bdb0c9781453a63b6b08c10d
-    input_fingerprint: 1fe9df57d08dad5866f933c1d68e738f37387947152971ec88566c20faf262f9
+    dest_sha256: b9157a0e9fe83fbd6c9233cea4a37c87483dcaff0546e4ab1ca20569fa48f8be
+    input_fingerprint: b4abb7170e994e8bf2820e299615d3e0ae9285f6749c27d2222a430f0d348b70
     template_sources:
     - ".github/workflows/ruby-2.7.yml.example"
   ".github/workflows/ruby-3.0.yml":
     recipe: template_source_application_github_workflows_ruby_3_0_yml
     action: write
-    dest_sha256: a415f51ad2965edfd696b59e8726d22ba359032f696b946fd80e4665079e094e
-    input_fingerprint: aa3abcff166adedd9d3059514d9ce1bb95269c3686e96bfc5a94114089cfca8f
+    dest_sha256: 56085492342f757d1e60962df02b8dac5a71f1e38f69b80511eca0cf36f36e08
+    input_fingerprint: a3f51dc65b5d14899cb72d8e238655dca8a3fcbb7382ce140ff6a12bb31a6529
     template_sources:
     - ".github/workflows/ruby-3.0.yml.example"
   ".github/workflows/ruby-3.1.yml":
     recipe: template_source_application_github_workflows_ruby_3_1_yml
     action: write
-    dest_sha256: 6d426575cbf18fc47de8fb9dd66d85279e4e21642e74b9cde2f7e390fe56ddb9
-    input_fingerprint: 4544e62f65cc4acd81ff0949bbb196776ed382eae67bc433d68e44d9f504c206
+    dest_sha256: 451844005d376f91e3db242a8602dbb5cb86935a8246b27a12316f1fd0c475fa
+    input_fingerprint: c6a004073b47a3e12c3c4745805c1fb51f3efecaf6ce235cf8afa566213cf8f7
     template_sources:
     - ".github/workflows/ruby-3.1.yml.example"
   ".github/workflows/ruby-3.2.yml":
     recipe: template_source_application_github_workflows_ruby_3_2_yml
     action: write
-    dest_sha256: 5e0e605432741408c0d5bf0356082fc20c0a3afc9d316117ca57c63cf62b7c65
-    input_fingerprint: 66950aa160ce202eeec3c5d03dcd84e4e174ce6ed910c0cc74958eb53a24efdb
+    dest_sha256: 50e2a5f71ffd3e51bebf2786e8fe178cbecf98046552ca746094c2f98deb7539
+    input_fingerprint: d9f828bba03b4ed4f950b949919f782d3dc8f5dc6b6c9a61533d6022f610e577
     template_sources:
     - ".github/workflows/ruby-3.2.yml.example"
   ".github/workflows/ruby-3.3.yml":
     recipe: template_source_application_github_workflows_ruby_3_3_yml
     action: write
-    dest_sha256: 531e2230f3de896fc1f9a7d4453668d1918abb447c1713c9f29b03a672acac82
-    input_fingerprint: 20fe90fdc8e843cebe92a81a9b450d7cfa81455c69801511f2fbf9cac0c5e44c
+    dest_sha256: 0c7a229373a2acbd544c8125d06d3aa1f4d417d7e0981dad4e10d45cee4b12bb
+    input_fingerprint: 9ca92986a2ea1393b704d376e8d93f2892d46535d0e4f1102572174d251e7107
     template_sources:
     - ".github/workflows/ruby-3.3.yml.example"
   ".github/workflows/ruby-3.4.yml":
     recipe: template_source_application_github_workflows_ruby_3_4_yml
     action: write
-    dest_sha256: e2e1f5eaee5e12dd086319940c951481f02f7ac8f6d01c953e2fa088827c879c
-    input_fingerprint: d5bbb4ee2ef67c6ddba6d1488c085b411990d142e6418356849c2ffb6861a972
+    dest_sha256: d9c80e39113681ed383b69271f76a6e29e333e0abff0c81ceb720864eff9b18c
+    input_fingerprint: 9481a9226a5ffbb1b906303fe82dbe64fea03747260d3e18873e6dd5b22449ae
     template_sources:
     - ".github/workflows/ruby-3.4.yml.example"
   ".github/workflows/style.yml":
     recipe: template_source_application_github_workflows_style_yml
     action: write
-    dest_sha256: 3db15346a1eb4d6b3f16bf9673da689545c7ec1d97210e82a422f58d12414eb8
-    input_fingerprint: ad46f256fd534a19688ced28af50667ecebf682d46239137476e1875ee608a17
+    dest_sha256: 7e8f17570fba733e3d9b37733d8c83351395bcb83f5e366e044be17805308190
+    input_fingerprint: a3c5c1b4a80e9bdb5702ad0d01cbbc0b916393d1e2fbec529e6eaed291ee08c5
     template_sources:
     - ".github/workflows/style.yml.example"
   ".github/workflows/templating.yml":
     recipe: template_source_application_github_workflows_templating_yml
     action: write
-    dest_sha256: 8dd1c2e558679d54d87842b28be53d12b2bca50eab2e68d3a5631e60801acda9
-    input_fingerprint: e13860be059fdf01642004b88f3bd9c5a1e404155844ba6d05d13d10c29e5851
+    dest_sha256: 72564f688e73a6769baff40def7fd9a94869657507f5c2513bf8b7a053d90fcc
+    input_fingerprint: 6d05081b4977d05c79a75d995dfbd5ef9d11847b5904acdebf35aaf785376a3f
     template_sources:
     - ".github/workflows/templating.yml.example"
   ".github/workflows/truffle.yml":
     recipe: template_source_application_github_workflows_truffle_yml
     action: write
-    dest_sha256: a1fe7a9f30252d9ad2920a7de26c0cafbd26e25edb575bfdc02b1b33d0ce1ee1
-    input_fingerprint: 974fe56f3b5d44f9009e92ca052f8ccf9cb0318b57a7f7cea1b90d16abab9c7c
+    dest_sha256: a922fcd917749cea8e48fe4c65b8217fa644143ef321ac54c464e83567bf1bd4
+    input_fingerprint: 4b6a9b1c0bf70088ddeb3fb8c095444fad6f6a6c0ff4eed17b839469b5e2db04
     template_sources:
     - ".github/workflows/truffle.yml.example"
   ".github/workflows/truffleruby-33.0.yml":
     recipe: template_source_application_github_workflows_truffleruby_33_0_yml
     action: write
-    dest_sha256: 4fba9c948461032487d531e9f4acaaa5752a6d9b5f536c7da14a5d40ac484f89
-    input_fingerprint: 2655b1a9ee21e45d8d02097cfd78ca30f9f1113125218764e440c3de7e8906c3
+    dest_sha256: 97d318bb74ba18813e236fd5f7de6952be81565b2ca237fc49d15cf0089d2787
+    input_fingerprint: 4882e343cac6bc6d7fbc9e3571d79f4cf8f7a05d0769c6bd4d2d4a1b804feb99
     template_sources:
     - ".github/workflows/truffleruby-33.0.yml.example"
   ".github/workflows/unlocked_deps.yml":
     recipe: template_source_application_github_workflows_unlocked_deps_yml
     action: write
-    dest_sha256: 11f185f5783a2be6512566b2e0c37607eb347eddbcebb77bccded35871f3e7ec
-    input_fingerprint: 122d34f8d0b1aa739c418abe5c6932cfce0fa9f585d4bcd997d44973c9174657
+    dest_sha256: 2d2369c944acae8272ba7dab84776a6aa4bd3a6e12e68fb992a5347701340afe
+    input_fingerprint: 3bd8103037157cc63e47c932d07c233710b561a00e1dbcc2d4f4ed24f63e4a20
     template_sources:
     - ".github/workflows/unlocked_deps.yml.example"
   ".gitignore":
@@ -671,7 +634,7 @@ files:
   CHANGELOG.md:
     recipe: template_source_application_CHANGELOG_md
     action: write
-    dest_sha256: 446de528ebb64202bbbd49972d380feacad1702d1e5df731f3e039fd346e0c08
+    dest_sha256: 36cca27c6ac20dc80725028f5408339faceee8404fab25bfbcd2767355cc7761
     input_fingerprint: 1ea56d75a612a276d59186516ebf196991ccd60f1360cf2562bf7f5a8a8bd33f
     template_sources:
     - CHANGELOG.md.example

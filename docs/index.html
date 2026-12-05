@@ -67,18 +67,13 @@
 
 <p><code>if ci_badges.map(&amp;:color).detect { it != "green"}</code> ☝️ <a href="https://discord.gg/3qme4XHNKN">let me know on Discord</a> or <a href="https://www.rubyforum.org/tag/sanitize-email">RubyForum</a>, as I may have missed the notification.</p>
 
-<hr>
-
 <p><code>if ci_badges.map(&amp;:color).all? { it == "green"}</code> 👇️ send money so I can do more of this. FLOSS maintenance is now my full-time job.</p>
 
 <p><a href="https://opencollective.com/galtzo-floss#backer"><img src="https://opencollective.com/galtzo-floss/backers/badge.svg?style=flat" alt="OpenCollective Backers"></a> <a href="https://opencollective.com/galtzo-floss#sponsor"><img src="https://opencollective.com/galtzo-floss/sponsors/badge.svg?style=flat" alt="OpenCollective Sponsors"></a> <a href="https://github.com/sponsors/pboling"><img src="https://img.shields.io/badge/Sponsor_Me!-pboling.svg?style=social&amp;logo=github" alt="Sponsor Me on Github"></a> <a href="https://liberapay.com/pboling/donate"><img src="https://img.shields.io/liberapay/goal/pboling.svg?logo=liberapay&amp;color=a51611&amp;style=flat" alt="Liberapay Goal Progress"></a> <a href="https://www.paypal.com/paypalme/peterboling"><img src="https://img.shields.io/badge/donate-paypal-a51611.svg?style=flat&amp;logo=paypal" alt="Donate on PayPal"></a> <a href="https://www.buymeacoffee.com/pboling"><img src="https://img.shields.io/badge/buy_me_a_coffee-%E2%9C%93-a51611.svg?style=flat" alt="Buy me a coffee"></a> <a href="https://ko-fi.com/pboling"><img src="https://img.shields.io/badge/ko--fi-%E2%9C%93-a51611.svg?style=flat" alt="Donate at ko-fi.com"></a></p>
 
-<details>
-  <summary>👣 How will this project approach the September 2025 hostile takeover of RubyGems? 🚑️</summary>
-
-  <p>I’ve summarized my thoughts in <a href="https://dev.to/galtzo/hostile-takeover-of-rubygems-my-thoughts-5hlo">this blog post</a>.</p>
-
-</details>
+<!-- kettle-sponsors:shields:start -->
+<p><a href="#corporate-sponsorship"><img src="https://logos.galtzo.com/assets/images/sponsors/shield/github.svg" alt="services: GitHub"></a> <a href="#corporate-sponsorship"><img src="https://logos.galtzo.com/assets/images/sponsors/shield/healthsherpa.svg" alt="sponsor: HealthSherpa"></a> <a href="#corporate-sponsorship"><img src="https://logos.galtzo.com/assets/images/sponsors/shield/microsoft.svg" alt="compute: Microsoft"></a><br>
+<!-- kettle-sponsors:shields:end --></p>
 
 <h2 id="-synopsis--">🌻 Synopsis <a href="https://discord.gg/3qme4XHNKN"><img alt="Galtzo FLOSS Logo by Aboling0, CC BY-SA 4.0" src="https://logos.galtzo.com/assets/images/galtzo-floss/avatar-128px.svg" width="8%" align="right"></a> <a href="https://ruby-toolbox.com"><img alt="ruby-lang Logo, Yukihiro Matsumoto, Ruby Visual Identity Team, CC BY-SA 2.5" src="https://logos.galtzo.com/assets/images/ruby-lang/avatar-128px.svg" width="8%" align="right"></a>
 </h2>
@@ -95,6 +90,169 @@
   <li>solves common problems in ruby web applications that use email</li>
   <li>provides test helpers and spec matchers to assist with testing email content delivery</li>
 </ul>
+
+<h2 id="-installation">✨ Installation</h2>
+
+<p>Install the gem and add to the application’s Gemfile by executing:</p>
+
+<pre class="code language-console"><code class="language-console">bundle add sanitize_email
+</code></pre>
+
+<p>If bundler is not being used to manage dependencies, install the gem by executing:</p>
+
+<pre class="code language-console"><code class="language-console">gem install sanitize_email
+</code></pre>
+
+<h2 id="️-configuration">⚙️ Configuration</h2>
+
+<p>As used in the “Description” column below, <code>engaged</code> means: <code>SanitizeEmail.activate?(message) # =&gt; true</code>.<br>
+This happens in a few different ways, and two of them are in the config below (<code>engage</code> and <code>activation_proc</code>).</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>Type (Yard format)</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>sanitized_to</td>
+      <td>[String, Array[String]]</td>
+      <td>(when engaged) Override CC field with these addresses</td>
+    </tr>
+    <tr>
+      <td>sanitized_cc</td>
+      <td>[String, Array[String]]</td>
+      <td>(when engaged) Override CC field with these addresses</td>
+    </tr>
+    <tr>
+      <td>sanitized_bcc</td>
+      <td>[String, Array[String]]</td>
+      <td>(when engaged) Override BCC field with these addresses</td>
+    </tr>
+    <tr>
+      <td>good_list</td>
+      <td>[Array[String]]</td>
+      <td>(when engaged) Email addresses to allow to pass-through without overriding</td>
+    </tr>
+    <tr>
+      <td>bad_list</td>
+      <td>[Array[String]]</td>
+      <td>(when engaged) Email addresses to be removed from message’s TO, CC, &amp; BCC</td>
+    </tr>
+    <tr>
+      <td>environment</td>
+      <td>[String, #to_s, Proc, Lambda, #call]</td>
+      <td>(when engaged) The environment value to use wherever it is added to message (e.g. in the subject line)</td>
+    </tr>
+    <tr>
+      <td>use_actual_email_as_sanitized_user_name</td>
+      <td>[Boolean]</td>
+      <td>(when engaged) Use “real” email address as username for sanitized email address (e.g. <code>"real at example.com &lt;sanitized@example.com&gt;"</code>)</td>
+    </tr>
+    <tr>
+      <td>use_actual_email_prepended_to_subject</td>
+      <td>[Boolean]</td>
+      <td>(when engaged) Use “real” email address prepended to subject (e.g. <code>"real at example.com Original Subject"</code>)</td>
+    </tr>
+    <tr>
+      <td>use_actual_environment_prepended_to_subject</td>
+      <td>[Boolean]</td>
+      <td>(when engaged) Use <code>environment</code> prepended to subject (e.g. <code>"[[ STAGING ]] Original Subject"</code>)</td>
+    </tr>
+    <tr>
+      <td>engage</td>
+      <td>[Boolean, nil]</td>
+      <td>Boolean will turn engage or disengage this gem, while <code>nil</code> ignores this setting and instead checks <code>activation_proc</code>
+</td>
+    </tr>
+    <tr>
+      <td>activation_proc</td>
+      <td>[Proc, Lambda, #call]</td>
+      <td>When checked, due to <code>engage: nil</code>, the result will either engage or disengage this gem</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="-basic-usage">🔧 Basic Usage</h2>
+
+<p>Configure the sanitizer during application boot and register the Mail or<br>
+ActionMailer interceptor. For a temporary override, use <code>SanitizeEmail.sanitary</code><br>
+or <code>SanitizeEmail.unsanitary</code> around the delivery:</p>
+
+<pre class="code language-ruby"><code class="language-ruby">SanitizeEmail::Config.configure do |config|
+  config[:sanitized_to] = &quot;test@example.invalid&quot;
+  config[:environment] = &quot;[staging]&quot;
+end
+
+SanitizeEmail.sanitary do
+  UserMailer.account_notice(user).deliver_now
+end
+</code></pre>
+
+<h2 id="-floss-funding">🦷 FLOSS Funding</h2>
+
+<p>While galtzo-floss tools are free software and will always be, the project would benefit immensely from some funding.<br>
+Raising a monthly budget of… “dollars” would make the project more sustainable.</p>
+
+<p>We welcome both individual and corporate sponsors! We also offer a<br>
+wide array of funding channels to account for your preferences.<br>
+Currently, <a href="https://opencollective.com/galtzo-floss">Open Collective</a> is our preferred funding platform.</p>
+
+<h3 id="individual-support">Individual Support</h3>
+
+<p>You can support the development of galtzo-floss tools via<br>
+<a href="https://github.com/sponsors/pboling">GitHub Sponsors</a>,<br>
+<a href="https://liberapay.com/pboling/donate">Liberapay</a>,<br>
+<a href="https://opencollective.com/galtzo-floss">Open Collective</a>,<br>
+and <a href="https://www.paypal.com/paypalme/peterboling">PayPal</a>.</p>
+
+<h3 id="open-collective-for-individuals">Open Collective for Individuals</h3>
+
+<p>Support us with a monthly donation and help us continue our activities. [<a href="https://opencollective.com/galtzo-floss#backer">Become a backer</a>]</p>
+
+<p>NOTE: <a href="https://github.com/galtzo-floss/sanitize_email/blob/main/bin/kettle-readme-backers">kettle-readme-backers</a> updates this list every day, automatically.</p>
+
+<!-- OPENCOLLECTIVE-INDIVIDUALS:START -->
+<p>No backers yet. Be the first!<br>
+<!-- OPENCOLLECTIVE-INDIVIDUALS:END --></p>
+
+<h3 id="open-collective-for-organizations">Open Collective for Organizations</h3>
+
+<p>Become a sponsor and get your logo on our README on GitHub with a link to your site. [<a href="https://opencollective.com/galtzo-floss#sponsor">Become a sponsor</a>]</p>
+
+<p>NOTE: <a href="https://github.com/galtzo-floss/sanitize_email/blob/main/bin/kettle-readme-backers">kettle-readme-backers</a> updates this list every day, automatically.</p>
+
+<!-- OPENCOLLECTIVE-ORGANIZATIONS:START -->
+<p>No sponsors yet. Be the first!<br>
+<!-- OPENCOLLECTIVE-ORGANIZATIONS:END --></p>
+
+<h3 id="another-way-to-support-open-source">Another way to support open-source</h3>
+
+<p>I’m driven by a passion to foster a thriving open-source community – a space where people can tackle complex problems, no matter how small. Revitalizing libraries that have fallen into disrepair, and building new libraries focused on solving real-world challenges, are my passions. Maintainers have teeth and need to pay their dentists; after getting laid off in an RIF, I began spending most of my time building open source tools full-time. Your support significantly aids my efforts to provide for my family (including health insurance) and my farm (11 🐔 chickens, 2 🐶 dogs, 3 🐰 rabbits, 8 🐈‍ cats).</p>
+
+<p>If you work at a company that uses my work, please encourage them to support me as a corporate sponsor. My work on gems you use might show up in <code>bundle fund</code>.</p>
+
+<p>I’m developing a new library, <a href="https://github.com/galtzo-floss/floss_funding">floss_funding</a>, designed to empower open-source developers like myself to get paid for the work we do, in a sustainable way. Please give it a look.</p>
+
+<p><strong><a href="https://floss-funding.dev">Floss-Funding.dev</a>: 👉️ No network calls. 👉️ No tracking. 👉️ No oversight. 👉️ Minimal crypto hashing. 💡 Easily disabled nags</strong></p>
+
+<p>To join the community or get help, use the RubyForum or Discord. You can send support with the sponsor buttons at the end of this README.</p>
+
+<p><a href="https://www.rubyforum.org/tag/sanitize-email"><img src="https://img.shields.io/discourse/topics?server=https%3A%2F%2Fwww.rubyforum.org&amp;style=for-the-badge&amp;logo=discourse&amp;label=Ruby%20Users%20Forum" alt="Ruby Users Forum"></a> <a href="https://discord.gg/3qme4XHNKN"><img src="https://img.shields.io/discord/1373797679469170758?style=for-the-badge&amp;logo=discord" alt="Live Chat on Discord"></a></p>
+
+<h2 id="-corporate-sponsorship">🏢 Corporate Sponsorship</h2>
+
+<!-- kettle-sponsors:cards:start -->
+<p><a href="https://github.com"><picture><source media="(max-width: 600px)" srcset="https://logos.galtzo.com/assets/images/sponsors/phone/github.svg"></source><img src="https://logos.galtzo.com/assets/images/sponsors/github.svg" align="top" alt="Sponsor: GitHub - Copilot Max"></picture></a> <a href="https://healthsherpa.com"><picture><source media="(max-width: 600px)" srcset="https://logos.galtzo.com/assets/images/sponsors/phone/healthsherpa.svg"></source><img src="https://logos.galtzo.com/assets/images/sponsors/healthsherpa.svg" align="top" alt="Sponsor: HealthSherpa - GitHub Sponsors =&gt; @pboling (maintainer)"></picture></a> <a href="https://opensource.microsoft.com"><picture><source media="(max-width: 600px)" srcset="https://logos.galtzo.com/assets/images/sponsors/phone/microsoft.svg"></source><img src="https://logos.galtzo.com/assets/images/sponsors/microsoft.svg" align="top" alt="Sponsor: Microsoft - Azure compute resources"></picture></a></p>
+
+<p><sub>Create sponsorship badges for your project with <a href="https://github.com/kettle-dev/kettle-sponsors">kettle-sponsors</a>.</sub><br>
+<!-- kettle-sponsors:cards:end --></p>
+
+<p><strong>If you’re working in a company that’s making significant use of galtzo-floss tools we’d<br>
+appreciate it if you suggest to your company to become a galtzo-floss sponsor.</strong></p>
 
 <h2 id="-info-you-can-shake-a-stick-at">💡 Info you can shake a stick at</h2>
 
@@ -159,7 +317,7 @@
     <tr>
       <td>Compliance</td>
       <td>
-<a href="LICENSE.md"><img src="https://img.shields.io/badge/License-MIT-259D6C.svg" alt="License: MIT"></a> <a href="https://www.apache.org/legal/resolved.html#category-a"><img src="https://img.shields.io/badge/Apache_Compatible:_Category_A-%E2%9C%93-259D6C.svg?style=flat&amp;logo=Apache" alt="Apache license compatibility: Category A"></a> <a href="https://www.ilo.org/declaration/lang--en/index.htm"><img src="https://img.shields.io/badge/ILO_Fundamental_Principles-%E2%9C%93-259D6C.svg?style=flat" alt="📄ilo-declaration-img"></a> <a href="https://github.com/galtzo-floss/sanitize_email/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security-policy-259D6C.svg?style=flat" alt="Security Policy"></a> <a href="https://github.com/galtzo-floss/sanitize_email/blob/main/CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/Contributor_Covenant-2.1-259D6C.svg" alt="Contributor Covenant 2.1"></a> <a href="https://semver.org/spec/v2.0.0.html"><img src="https://img.shields.io/badge/semver-2.0.0-259D6C.svg?style=flat" alt="SemVer 2.0.0"></a>
+<a href="LICENSE.md"><img src="https://img.shields.io/badge/License-MIT-259D6C.svg" alt="License: MIT"></a> <a href="https://www.apache.org/legal/resolved.html#category-a"><img src="https://img.shields.io/badge/Apache_Compatible:_Category_A-%E2%9C%93-259D6C.svg?style=flat&amp;logo=Apache" alt="Apache license compatibility: Category A"></a> <a href="https://www.ilo.org/declaration/lang--en/index.htm"><img src="https://img.shields.io/badge/ILO_Fundamental_Principles-%E2%9C%93-259D6C.svg?style=flat" alt="📄ilo-declaration-img"></a> <a href="https://github.com/galtzo-floss/sanitize_email/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security-policy-259D6C.svg?style=flat" alt="Security Policy"></a> <a href="https://github.com/galtzo-floss/sanitize_email/blob/main/CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/Contributor_Covenant-3.0-259D6C.svg" alt="Contributor Covenant 3.0"></a> <a href="https://semver.org/spec/v2.0.0.html"><img src="https://img.shields.io/badge/semver-2.0.0-259D6C.svg?style=flat" alt="SemVer 2.0.0"></a>
 </td>
     </tr>
     <tr>
@@ -189,7 +347,7 @@
 <p>The gem’s declared runtime compatibility floor is MRI Ruby 2.3.0+, with concordant releases of JRuby and TruffleRuby.<br>
 CI workflows and Appraisals are generated for MRI Ruby 2.4+.<br>
 The current MRI CI lane runs on Linux and macOS.<br>
-The test floor is configured by <code>ruby.test_minimum</code> in <code>.kettle-jem.yml</code>.<br>
+The test floor is configured by <code>ruby.test_minimum</code> in <code>.structuredmerge/kettle-jem.yml</code>.<br>
 When it is higher than the runtime floor, older runtime-compatible Rubies are<br>
 not covered by the generated CI or Appraisal matrix.</p>
 
@@ -312,6 +470,13 @@ not covered by the generated CI or Appraisal matrix.</p>
 
 </details>
 
+<details>
+  <summary>👣 How will this project approach the September 2025 hostile takeover of RubyGems? 🚑️</summary>
+
+  <p>I’ve summarized my thoughts in <a href="https://dev.to/galtzo/hostile-takeover-of-rubygems-my-thoughts-5hlo">this blog post</a>.</p>
+
+</details>
+
 <h3 id="enterprise-support">Enterprise Support</h3>
 
 <p>For enterprise support from the maintainer, use <a href="https://www.upwork.com/freelancers/~014942e9b056abdf86?mp_source=share">Upwork</a> or <a href="https://www.codementor.io/peterboling?utm_source=github&amp;utm_medium=button&amp;utm_term=peterboling&amp;utm_campaign=github">CodeMentor</a>.</p>
@@ -322,161 +487,6 @@ not covered by the generated CI or Appraisal matrix.</p>
   <li><a href="https://www.rubyforum.org/tag/sanitize-email"><img src="https://img.shields.io/discourse/topics?server=https%3A%2F%2Fwww.rubyforum.org&amp;style=for-the-badge&amp;logo=discourse&amp;label=Ruby%20Users%20Forum" alt="Ruby Users Forum"></a></li>
   <li><a href="https://discord.gg/3qme4XHNKN"><img src="https://img.shields.io/discord/1373797679469170758?style=for-the-badge&amp;logo=discord" alt="Live Chat on Discord"></a></li>
 </ul>
-
-<h2 id="-installation">✨ Installation</h2>
-
-<p>Install the gem and add to the application’s Gemfile by executing:</p>
-
-<pre class="code language-console"><code class="language-console">bundle add sanitize_email
-</code></pre>
-
-<p>If bundler is not being used to manage dependencies, install the gem by executing:</p>
-
-<pre class="code language-console"><code class="language-console">gem install sanitize_email
-</code></pre>
-
-<h2 id="️-configuration">⚙️ Configuration</h2>
-
-<p>As used in the “Description” column below, <code>engaged</code> means: <code>SanitizeEmail.activate?(message) # =&gt; true</code>.<br>
-This happens in a few different ways, and two of them are in the config below (<code>engage</code> and <code>activation_proc</code>).</p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Option</th>
-      <th>Type (Yard format)</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>sanitized_to</td>
-      <td>[String, Array[String]]</td>
-      <td>(when engaged) Override CC field with these addresses</td>
-    </tr>
-    <tr>
-      <td>sanitized_cc</td>
-      <td>[String, Array[String]]</td>
-      <td>(when engaged) Override CC field with these addresses</td>
-    </tr>
-    <tr>
-      <td>sanitized_bcc</td>
-      <td>[String, Array[String]]</td>
-      <td>(when engaged) Override BCC field with these addresses</td>
-    </tr>
-    <tr>
-      <td>good_list</td>
-      <td>[Array[String]]</td>
-      <td>(when engaged) Email addresses to allow to pass-through without overriding</td>
-    </tr>
-    <tr>
-      <td>bad_list</td>
-      <td>[Array[String]]</td>
-      <td>(when engaged) Email addresses to be removed from message’s TO, CC, &amp; BCC</td>
-    </tr>
-    <tr>
-      <td>environment</td>
-      <td>[String, #to_s, Proc, Lambda, #call]</td>
-      <td>(when engaged) The environment value to use wherever it is added to message (e.g. in the subject line)</td>
-    </tr>
-    <tr>
-      <td>use_actual_email_as_sanitized_user_name</td>
-      <td>[Boolean]</td>
-      <td>(when engaged) Use “real” email address as username for sanitized email address (e.g. <code>"real at example.com &lt;sanitized@example.com&gt;"</code>)</td>
-    </tr>
-    <tr>
-      <td>use_actual_email_prepended_to_subject</td>
-      <td>[Boolean]</td>
-      <td>(when engaged) Use “real” email address prepended to subject (e.g. <code>"real at example.com Original Subject"</code>)</td>
-    </tr>
-    <tr>
-      <td>use_actual_environment_prepended_to_subject</td>
-      <td>[Boolean]</td>
-      <td>(when engaged) Use <code>environment</code> prepended to subject (e.g. <code>"[[ STAGING ]] Original Subject"</code>)</td>
-    </tr>
-    <tr>
-      <td>engage</td>
-      <td>[Boolean, nil]</td>
-      <td>Boolean will turn engage or disengage this gem, while <code>nil</code> ignores this setting and instead checks <code>activation_proc</code>
-</td>
-    </tr>
-    <tr>
-      <td>activation_proc</td>
-      <td>[Proc, Lambda, #call]</td>
-      <td>When checked, due to <code>engage: nil</code>, the result will either engage or disengage this gem</td>
-    </tr>
-  </tbody>
-</table>
-
-<h2 id="-basic-usage">🔧 Basic Usage</h2>
-
-<p>Configure the sanitizer during application boot and register the Mail or<br>
-ActionMailer interceptor. For a temporary override, use <code>SanitizeEmail.sanitary</code><br>
-or <code>SanitizeEmail.unsanitary</code> around the delivery:</p>
-
-<pre class="code language-ruby"><code class="language-ruby">SanitizeEmail::Config.configure do |config|
-  config[:sanitized_to] = &quot;test@example.invalid&quot;
-  config[:environment] = &quot;[staging]&quot;
-end
-
-SanitizeEmail.sanitary do
-  UserMailer.account_notice(user).deliver_now
-end
-</code></pre>
-
-<h2 id="-floss-funding">🦷 FLOSS Funding</h2>
-
-<p>While galtzo-floss tools are free software and will always be, the project would benefit immensely from some funding.<br>
-Raising a monthly budget of… “dollars” would make the project more sustainable.</p>
-
-<p>We welcome both individual and corporate sponsors! We also offer a<br>
-wide array of funding channels to account for your preferences.<br>
-Currently, <a href="https://opencollective.com/galtzo-floss">Open Collective</a> is our preferred funding platform.</p>
-
-<h3 id="corporate-sponsorship">Corporate Sponsorship</h3>
-
-<p><strong>If you’re working in a company that’s making significant use of galtzo-floss tools we’d<br>
-appreciate it if you suggest to your company to become a galtzo-floss sponsor.</strong></p>
-
-<h3 id="individual-support">Individual Support</h3>
-
-<p>You can support the development of galtzo-floss tools via<br>
-<a href="https://github.com/sponsors/pboling">GitHub Sponsors</a>,<br>
-<a href="https://liberapay.com/pboling/donate">Liberapay</a>,<br>
-<a href="https://opencollective.com/galtzo-floss">Open Collective</a>,<br>
-and <a href="https://www.paypal.com/paypalme/peterboling">PayPal</a>.</p>
-
-<h3 id="open-collective-for-individuals">Open Collective for Individuals</h3>
-
-<p>Support us with a monthly donation and help us continue our activities. [<a href="https://opencollective.com/galtzo-floss#backer">Become a backer</a>]</p>
-
-<p>NOTE: <a href="https://github.com/galtzo-floss/sanitize_email/blob/main/bin/kettle-readme-backers">kettle-readme-backers</a> updates this list every day, automatically.</p>
-
-<!-- OPENCOLLECTIVE-INDIVIDUALS:START -->
-<p>No backers yet. Be the first!<br>
-<!-- OPENCOLLECTIVE-INDIVIDUALS:END --></p>
-
-<h3 id="open-collective-for-organizations">Open Collective for Organizations</h3>
-
-<p>Become a sponsor and get your logo on our README on GitHub with a link to your site. [<a href="https://opencollective.com/galtzo-floss#sponsor">Become a sponsor</a>]</p>
-
-<p>NOTE: <a href="https://github.com/galtzo-floss/sanitize_email/blob/main/bin/kettle-readme-backers">kettle-readme-backers</a> updates this list every day, automatically.</p>
-
-<!-- OPENCOLLECTIVE-ORGANIZATIONS:START -->
-<p>No sponsors yet. Be the first!<br>
-<!-- OPENCOLLECTIVE-ORGANIZATIONS:END --></p>
-
-<h3 id="another-way-to-support-open-source">Another way to support open-source</h3>
-
-<p>I’m driven by a passion to foster a thriving open-source community – a space where people can tackle complex problems, no matter how small. Revitalizing libraries that have fallen into disrepair, and building new libraries focused on solving real-world challenges, are my passions. I was recently affected by layoffs, and the tech jobs market is unwelcoming. I’m reaching out here because your support would significantly aid my efforts to provide for my family, and my farm (11 🐔 chickens, 2 🐶 dogs, 3 🐰 rabbits, 8 🐈‍ cats).</p>
-
-<p>If you work at a company that uses my work, please encourage them to support me as a corporate sponsor. My work on gems you use might show up in <code>bundle fund</code>.</p>
-
-<p>I’m developing a new library, <a href="https://github.com/galtzo-floss/floss_funding">floss_funding</a>, designed to empower open-source developers like myself to get paid for the work we do, in a sustainable way. Please give it a look.</p>
-
-<p><strong><a href="https://floss-funding.dev">Floss-Funding.dev</a>: 👉️ No network calls. 👉️ No tracking. 👉️ No oversight. 👉️ Minimal crypto hashing. 💡 Easily disabled nags</strong></p>
-
-<p><a href="https://opencollective.com/galtzo-floss#backer"><img src="https://opencollective.com/galtzo-floss/backers/badge.svg?style=flat" alt="OpenCollective Backers"></a> <a href="https://opencollective.com/galtzo-floss#sponsor"><img src="https://opencollective.com/galtzo-floss/sponsors/badge.svg?style=flat" alt="OpenCollective Sponsors"></a> <a href="https://github.com/sponsors/pboling"><img src="https://img.shields.io/badge/Sponsor_Me!-pboling.svg?style=social&amp;logo=github" alt="Sponsor Me on Github"></a> <a href="https://liberapay.com/pboling/donate"><img src="https://img.shields.io/liberapay/goal/pboling.svg?logo=liberapay&amp;color=a51611&amp;style=flat" alt="Liberapay Goal Progress"></a> <a href="https://www.paypal.com/paypalme/peterboling"><img src="https://img.shields.io/badge/donate-paypal-a51611.svg?style=flat&amp;logo=paypal" alt="Donate on PayPal"></a> <a href="https://www.buymeacoffee.com/pboling"><img src="https://img.shields.io/badge/buy_me_a_coffee-%E2%9C%93-a51611.svg?style=flat" alt="Buy me a coffee"></a> <a href="https://ko-fi.com/pboling"><img src="https://img.shields.io/badge/ko--fi-%E2%9C%93-a51611.svg?style=flat" alt="Donate to my FLOSS efforts at ko-fi.com"></a></p>
 
 <h2 id="-security">🔐 Security</h2>
 
@@ -490,6 +500,8 @@ check <a href="https://github.com/galtzo-floss/sanitize_email/issues">issues</a>
 <p>We <a href="https://keepachangelog.com/en/1.0.0/"><img src="https://img.shields.io/badge/keep--a--changelog-1.0.0-34495e.svg?style=flat" alt="Keep A Changelog"></a> so if you make changes, remember to update it.</p>
 
 <p>See <a href="https://github.com/galtzo-floss/sanitize_email/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> for more detailed instructions.</p>
+
+<p>Want to contribute with AI coding agents? This project is developed with <a href="https://go.cloudroom.dev/u9f53f181a">Cloudroom</a> and ships an <code>AGENTS.md</code> with repo conventions so agents can jump straight in. Signing up with <a href="https://go.cloudroom.dev/u9f53f181a">my referral link</a> also supports ongoing maintenance at no extra cost to you.</p>
 
 <h3 id="-release-instructions">🚀 Release Instructions</h3>
 
@@ -511,7 +523,7 @@ check <a href="https://github.com/galtzo-floss/sanitize_email/issues">issues</a>
 <h3 id="-code-of-conduct">🪇 Code of Conduct</h3>
 
 <p>Everyone interacting with this project’s codebases, issue trackers,<br>
-chat rooms and mailing lists agrees to follow the <a href="https://github.com/galtzo-floss/sanitize_email/blob/main/CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/Contributor_Covenant-2.1-259D6C.svg" alt="Contributor Covenant 2.1"></a>.</p>
+chat rooms and mailing lists agrees to follow the <a href="https://github.com/galtzo-floss/sanitize_email/blob/main/CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/Contributor_Covenant-3.0-259D6C.svg" alt="Contributor Covenant 3.0"></a>.</p>
 
 <h2 id="-contributors">🌈 Contributors</h2>
 
@@ -574,41 +586,47 @@ the <a href="https://github.com/galtzo-floss/sanitize_email/blob/main/MIT.md">MI
   <summary>Copyright holders</summary>
 
   <ul>
-    <li>Copyright (c) 2008-2010, 2012-2018, 2022, 2024, 2026 Peter H. Boling</li>
+    <li>Copyright (c) 2008 Nathan Sutton</li>
+    <li>Copyright (c) 2008-2010, 2012-2018, 2020, 2022, 2024-2026 Peter H. Boling</li>
+    <li>Copyright (c) 2009 Disha Al Baqui</li>
+    <li>Copyright (c) 2009 George Anderson</li>
+    <li>Copyright (c) 2009 Jakob Skjerning</li>
     <li>Copyright (c) 2009 John Trupiano</li>
+    <li>Copyright (c) 2009 Zachery Hostens</li>
+    <li>Copyright (c) 2010-2011 Johnathan Ritzi</li>
     <li>Copyright (c) 2012 David Morton</li>
     <li>Copyright (c) 2012 Harry Lascelles</li>
+    <li>Copyright (c) 2012 Iain Beeston</li>
+    <li>Copyright (c) 2012 Nikita Fedyashev</li>
     <li>Copyright (c) 2013 Adrien Siami</li>
+    <li>Copyright (c) 2013 Bitdeli Chef</li>
     <li>Copyright (c) 2013 Chris Altman</li>
+    <li>Copyright (c) 2013 Eric Musgrove</li>
+    <li>Copyright (c) 2014 René Föhring</li>
     <li>Copyright (c) 2014 Scott Rocher</li>
+    <li>Copyright (c) 2014 Theo Bittencourt</li>
+    <li>Copyright (c) 2015 Jake Yesbeck</li>
+    <li>Copyright (c) 2016 Irina Shumilova</li>
     <li>Copyright (c) 2017 Marcus Ilgner</li>
+    <li>Copyright (c) 2017 Olle Jonsson</li>
     <li>Copyright (c) 2018 Bernardo Galindo</li>
+    <li>Copyright (c) 2018 Michael Slade</li>
     <li>Copyright (c) 2024-2025 joeyparis</li>
+    <li>Copyright (c) 2025 Annibelle Boling</li>
   </ul>
 
 </details>
 
-<h2 id="-a-request-for-help">🤑 A request for help</h2>
-
-<p>Maintainers have teeth and need to pay their dentists.<br>
-After getting laid off in an RIF in March, and encountering difficulty finding a new one,<br>
-I began spending most of my time building open source tools.<br>
-I’m hoping to be able to pay for my kids’ health insurance this month,<br>
-so if you value the work I am doing, I need your support.<br>
-Please consider sponsoring me or the project.</p>
-
-<p>To join the community or get help, use the RubyForum or Discord.</p>
-
-<p><a href="https://www.rubyforum.org/tag/sanitize-email"><img src="https://img.shields.io/discourse/topics?server=https%3A%2F%2Fwww.rubyforum.org&amp;style=for-the-badge&amp;logo=discourse&amp;label=Ruby%20Users%20Forum" alt="Ruby Users Forum"></a><br>
-<a href="https://discord.gg/3qme4XHNKN"><img src="https://img.shields.io/discord/1373797679469170758?style=for-the-badge&amp;logo=discord" alt="Live Chat on Discord"></a></p>
-
-<p>To say “thanks!” ☝️ Join the community or 👇️ send money.</p>
-
-<p><a href="https://opencollective.com/galtzo-floss"><img src="https://img.shields.io/opencollective/all/galtzo-floss?style=for-the-badge" alt="Sponsor galtzo-floss/sanitize_email on Open Source Collective"></a> 💌 <a href="https://github.com/sponsors/pboling"><img src="https://img.shields.io/badge/Sponsor_Me!-pboling-blue?style=for-the-badge&amp;logo=github" alt="Sponsor me on GitHub Sponsors"></a> 💌 <a href="https://liberapay.com/pboling/donate"><img src="https://img.shields.io/liberapay/goal/pboling.svg?style=for-the-badge&amp;logo=liberapay&amp;color=a51611" alt="Sponsor me on Liberapay"></a> 💌 <a href="https://www.paypal.com/paypalme/peterboling"><img src="https://img.shields.io/badge/donate-paypal-a51611.svg?style=for-the-badge&amp;logo=paypal&amp;color=0A0A0A" alt="Donate on PayPal"></a></p>
-
 <h3 id="please-give-the-project-a-star--">Please give the project a star ⭐ ♥.</h3>
 
 <p>Many parts of this project are actively managed by a <a href="https://github.com/structuredmerge/structuredmerge-ruby/tree/main/gems/kettle-jem">kettle-jem</a> smart template utilizing <a href="https://structuredmerge.org">StructuredMerge.org</a> merge contracts.</p>
+
+<p>If this project helps you, please consider supporting the maintainer. This is not gated on the project’s license; it appears in every README:</p>
+
+<p><a href="https://opencollective.com/galtzo-floss"><img src="https://img.shields.io/opencollective/all/galtzo-floss?style=for-the-badge" alt="Sponsor galtzo-floss/sanitize_email on Open Source Collective"></a> 💌 <a href="https://github.com/sponsors/pboling"><img src="https://img.shields.io/badge/Sponsor_Me!-pboling-blue?style=for-the-badge&amp;logo=github" alt="Sponsor me on GitHub Sponsors"></a> 💌 <a href="https://liberapay.com/pboling/donate"><img src="https://img.shields.io/liberapay/goal/pboling.svg?style=for-the-badge&amp;logo=liberapay&amp;color=a51611" alt="Sponsor me on Liberapay"></a> 💌 <a href="https://www.paypal.com/paypalme/peterboling"><img src="https://img.shields.io/badge/donate-paypal-a51611.svg?style=for-the-badge&amp;logo=paypal&amp;color=0A0A0A" alt="Donate on PayPal"></a> 💌 <a href="https://www.buymeacoffee.com/pboling"><img src="https://img.shields.io/badge/buy_me_a_coffee-%E2%9C%93-a51611.svg?style=flat" alt="Buy me a coffee"></a> 💌 <a href="https://ko-fi.com/pboling"><img src="https://img.shields.io/badge/ko--fi-%E2%9C%93-a51611.svg?style=flat" alt="Donate at ko-fi.com"></a></p>
+
+<p>I use <a href="https://go.cloudroom.dev/u9f53f181a">Cloudroom</a>, an agentic AI coding environment, every day. It’s the first AI product that made me say “shut up and take my money.”<br>
+If you sign up with <a href="https://go.cloudroom.dev/u9f53f181a">my referral link</a>, I receive a share of your subscription for as long as you stay subscribed, at no extra cost to you.</p>
 
 <p>Thanks for RTFM. ☺️</p>
 

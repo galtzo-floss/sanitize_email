@@ -22,6 +22,23 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [2.0.19] - 2026-12-05
+
+- TAG: [v2.0.19][2.0.19t]
+- COVERAGE: 95.58% -- 368/385 lines in 13 files
+- BRANCH COVERAGE: 82.91% -- 97/117 branches in 13 files
+- 53.41% documented
+
+### Changed
+
 - [kc] kettle-jem/template: updated 38 project files since the last release:
   - code and tests (1)
   - configuration (1)
@@ -48,17 +65,11 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261204-002 - Gated the `AGENTS.md` `autoload` loading
   guidance on Ruby `>= 3.2` (and single-threaded CLIs), recommending eager `require_relative` (`require` on `< 1.9.2`) for multi-threaded `< 3.2` or TruffleRuby libraries.
 
-### Deprecated
-
 ### Removed
 
 - kettle-jem-template-20261203-005 - Removed retired Tidelift funding links
   and badges; `SECURITY.md` now directs vulnerability reports to GitHub Private
   Vulnerability Reporting.
-
-### Fixed
-
-### Security
 
 ## [2.0.18] - 2026-11-16
 
@@ -710,7 +721,9 @@ Old version?
 * Fixed require paths
 * added about.yml and this CHANGELOG
 
-[Unreleased]: https://github.com/galtzo-floss/sanitize_email/compare/v2.0.18...HEAD
+[Unreleased]: https://github.com/galtzo-floss/sanitize_email/compare/v2.0.19...HEAD
+[2.0.19]: https://github.com/galtzo-floss/sanitize_email/compare/v2.0.18...v2.0.19
+[2.0.19t]: https://github.com/galtzo-floss/sanitize_email/releases/tag/v2.0.19
 [2.0.18]: https://github.com/galtzo-floss/sanitize_email/compare/v2.0.17...v2.0.18
 [2.0.18t]: https://github.com/galtzo-floss/sanitize_email/releases/tag/v2.0.18
 [2.0.17]: https://github.com/galtzo-floss/sanitize_email/compare/v2.0.16...v2.0.17

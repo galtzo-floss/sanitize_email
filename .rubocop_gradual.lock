@@ -1,7 +1,6 @@
 {
-  "sanitize_email.gemspec:811823692": [
-    [177, 122, 12, "Gemspec/RubyVersionGlobalsUsage: Do not use `RUBY_VERSION` in gemspec file.", 31296028],
-    [178, 113, 12, "Gemspec/RubyVersionGlobalsUsage: Do not use `RUBY_VERSION` in gemspec file.", 31296028]
+  "sanitize_email.gemspec:133092046": [
+    [123, 122, 12, "Gemspec/RubyVersionGlobalsUsage: Do not use `RUBY_VERSION` in gemspec file.", 31296028]
   ],
   "spec/sanitize_email/coverage_surface_spec.rb:2960820455": [
     [9, 16, 33, "RSpec/DescribeClass: The first argument to describe should be the class or module being tested.", 2285626838],

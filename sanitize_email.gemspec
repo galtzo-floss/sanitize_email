@@ -117,6 +117,12 @@ Gem::Specification.new do |spec|
   spec.bindir = "exe"
   # Listed files are the relative paths from bindir above.
   spec.executables = spec.files.grep(%r{^bin/}).map { |f| File.basename(f) }
+
+  # kettle-jem:freeze
+  # The modern resolver avoids ruby-maven bootstrap failures on supported JRuby versions.
+  spec.add_development_dependency("jar-dependencies", ">= 0.6.1", "< 1.0") if RUBY_ENGINE == "jruby" && Gem::Version.new(RUBY_VERSION) >= Gem::Version.new("2.6")
+  # kettle-jem:unfreeze
+
   spec.require_paths = ["lib"]
 
   # Utilities
@@ -172,11 +178,6 @@ Gem::Specification.new do |spec|
   # See: https://github.com/vcr/vcr/issues/1057
   # spec.add_development_dependency("vcr", ">= 4")                        # 6.0 claims to support ruby >= 2.3, but fails on ruby 2.4
   # spec.add_development_dependency("webmock", ">= 3")                    # Last version to support ruby >= 2.3
-  # kettle-jem:freeze
-  # The modern resolver avoids ruby-maven bootstrap failures on supported JRuby versions.
-  spec.add_development_dependency("jar-dependencies", ">= 0.6.1", "< 1.0") if RUBY_ENGINE == "jruby" && Gem::Version.new(RUBY_VERSION) >= Gem::Version.new("2.6")
-  spec.add_development_dependency("jar-dependencies", "~> 0.4.1") if RUBY_ENGINE == "jruby" && Gem::Version.new(RUBY_VERSION) < Gem::Version.new("2.6")
-  # kettle-jem:unfreeze
   spec.add_development_dependency("psych", "< 5.3")
   spec.add_development_dependency("rspec", ">= 3")
   spec.add_development_dependency("rspec-block_is_expected", "~> 1.0", ">= 1.0.5")

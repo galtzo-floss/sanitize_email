@@ -134,6 +134,8 @@ To join the community or get help, use the RubyForum or Discord. You can send su
 
 <!-- kettle-sponsors:cards:start -->
 <a href="https://github.com"><picture><source media="(max-width: 600px)" srcset="https://logos.galtzo.com/assets/images/sponsors/phone/github.svg"><img src="https://logos.galtzo.com/assets/images/sponsors/github.svg" align="top" alt="Sponsor: GitHub - Copilot Max"></picture></a> <a href="https://healthsherpa.com"><picture><source media="(max-width: 600px)" srcset="https://logos.galtzo.com/assets/images/sponsors/phone/healthsherpa.svg"><img src="https://logos.galtzo.com/assets/images/sponsors/healthsherpa.svg" align="top" alt="Sponsor: HealthSherpa - GitHub Sponsors =&gt; @pboling (maintainer)"></picture></a> <a href="https://opensource.microsoft.com"><picture><source media="(max-width: 600px)" srcset="https://logos.galtzo.com/assets/images/sponsors/phone/microsoft.svg"><img src="https://logos.galtzo.com/assets/images/sponsors/microsoft.svg" align="top" alt="Sponsor: Microsoft - Azure compute resources"></picture></a>
+
+<sub>Create sponsorship badges for your project with [kettle-sponsors](https://github.com/kettle-dev/kettle-sponsors).</sub>
 <!-- kettle-sponsors:cards:end -->
 
 **If you're working in a company that's making significant use of galtzo-floss tools we'd
@@ -226,8 +228,6 @@ check [issues][🤝gh-issues] or [PRs][🤝gh-pulls], or use the gem and think a
 We [![Keep A Changelog][📗keep-changelog-img]][📗keep-changelog] so if you make changes, remember to update it.
 
 See [CONTRIBUTING.md][🤝contributing] for more detailed instructions.
-
-Want to contribute with AI coding agents? This project is developed with [Cloudroom][🖇cloudroom] and ships an `AGENTS.md` with repo conventions so agents can jump straight in. Signing up with [my referral link][🖇cloudroom] also supports ongoing maintenance at no extra cost to you.
 
 ### 🚀 Release Instructions
 
@@ -347,11 +347,6 @@ Many parts of this project are actively managed by a [kettle-jem](https://github
 If this project helps you, please consider supporting the maintainer. This is not gated on the project's license; it appears in every README:
 
 [![Sponsor galtzo-floss/sanitize_email on Open Source Collective][🖇osc-all-bottom-img]][🖇osc] 💌 [![Sponsor me on GitHub Sponsors][🖇sponsor-bottom-img]][🖇sponsor] 💌 [![Sponsor me on Liberapay][⛳liberapay-bottom-img]][⛳liberapay] 💌 [![Donate on PayPal][🖇paypal-bottom-img]][🖇paypal] 💌 [![Buy me a coffee][🖇buyme-small-img]][🖇buyme] 💌 [![Donate at ko-fi.com][🖇kofi-img]][🖇kofi]
-
-I use [Cloudroom][🖇cloudroom], an agentic AI coding environment, every day. It's the first AI product that made me say "shut up and take my money."
-If you sign up with [my referral link][🖇cloudroom], I receive a share of your subscription for as long as you stay subscribed, at no extra cost to you.
-
-[🖇cloudroom]: https://go.cloudroom.dev/u9f53f181a
 
 Thanks for RTFM. ☺️
 
@@ -548,6 +543,7 @@ Thanks for RTFM. ☺️
 [💎d-in-dvcs]: https://railsbling.com/posts/dvcs/put_the_d_in_dvcs/
 
 <!-- kettle-jem:metadata:start -->
+
 | Field | Value |
 |---|---|
 | Package | sanitize_email |
@@ -556,4 +552,5 @@ Thanks for RTFM. ☺️
 | Source | https://github.com/galtzo-floss/sanitize_email |
 | License | `MIT` |
 | Funding | https://github.com/sponsors/pboling, https://ko-fi.com/pboling, https://liberapay.com/pboling/donate, https://opencollective.com/galtzo-floss, https://thanks.dev/gh/pboling, https://www.buymeacoffee.com/pboling |
+
 <!-- kettle-jem:metadata:end -->

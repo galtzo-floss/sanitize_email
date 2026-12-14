@@ -1,5 +1,5 @@
 {
-  "sanitize_email.gemspec:2908610986": [
+  "sanitize_email.gemspec:1368161736": [
     [123, 122, 12, "Gemspec/RubyVersionGlobalsUsage: Do not use `RUBY_VERSION` in gemspec file.", 31296028]
   ],
   "spec/sanitize_email/coverage_surface_spec.rb:2960820455": [

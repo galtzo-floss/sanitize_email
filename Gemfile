@@ -18,7 +18,7 @@ git_source(:gitlab) { |repo_name| "https://gitlab.com/#{repo_name}" }
 # Include dependencies from sanitize_email.gemspec
 gemspec
 
-gem "kettle-family", "~> 1.3", ">= 1.3.81"
+gem "kettle-family", "~> 1.3", ">= 1.3.84"
 
 # Local workspace dependency wiring for *_local.gemfile overrides
 gem "nomono", "~> 1.1", ">= 1.1.26", require: false # ruby >= 3.2.0
@@ -58,6 +58,9 @@ eval_gemfile "gemfiles/modular/changelog.gemfile"
 
 # Optional
 eval_gemfile "gemfiles/modular/optional.gemfile"
+
+# Performance regression guards (Duel requires Ruby 3.4 or later)
+eval_gemfile "gemfiles/modular/duel.gemfile"
 
 ### Std Lib Extracted Gems
 eval_gemfile "gemfiles/modular/x_std_libs.gemfile"

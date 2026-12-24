@@ -12,7 +12,7 @@ PATH
   specs:
     sanitize_email (2.0.19)
       mail (~> 2.0)
-      version_gem (~> 1.1, >= 1.1.17)
+      version_gem (~> 1.1, >= 1.1.19)
 
 GEM
   remote: https://gem.coop/
@@ -177,9 +177,13 @@ GEM
       dry-inflector (~> 1.0)
       dry-logic (~> 1.4)
       zeitwerk (~> 2.6)
+    duel (0.5.0)
+      fiddle (~> 1.1)
+      prism (>= 1, < 3)
     emoji_regex (15.0.0)
     erb (6.1.0)
     erubi (1.13.1)
+    fiddle (1.1.9)
     gem_bench (2.0.8)
       bundler (>= 1.14)
       version_gem (~> 1.1, >= 1.1.17)
@@ -454,9 +458,10 @@ GEM
       rbs (>= 3.10)
       tree_haver (= 8.0.6)
       version_gem (~> 1.1, >= 1.1.19)
-    rdoc (7.2.0)
+    rdoc (8.2.0)
       erb
-      psych (>= 4.0.0)
+      prism (>= 1.6.0)
+      rbs (>= 4.0.0)
       tsort
     reek (6.6.0)
       dry-schema (~> 1.13)
@@ -607,6 +612,7 @@ GEM
     simplecov_lcov_formatter (0.9.0)
       simplecov (>= 0.18)
     sorbet-runtime (0.6.13807)
+    stackprof (0.2.28)
     standard (1.57.0)
       language_server-protocol (~> 3.17.0.2)
       lint_roller (~> 1.0)
@@ -704,9 +710,9 @@ GEM
       tree_haver (= 8.0.6)
       version_gem (~> 1.1, >= 1.1.19)
     yard (0.9.47)
-    yard-fence (0.9.13)
-      rdoc (>= 6.11, < 8)
-      version_gem (~> 1.1, >= 1.1.17)
+    yard-fence (0.9.14)
+      rdoc (>= 6.11, < 9)
+      version_gem (~> 1.1, >= 1.1.19)
       yard (~> 0.9, >= 0.9.37)
     yard-galtzo (0.1.1)
       version_gem (~> 1.1, >= 1.1.17)
@@ -745,26 +751,27 @@ PLATFORMS
 DEPENDENCIES
   actionmailer (~> 8.0.0)
   addressable (>= 2.10.0, < 3)
-  anonymous_loader (~> 0.1, >= 0.1.5)
+  anonymous_loader (~> 0.1, >= 0.1.7)
   appraisal2 (~> 3.2, >= 3.2.9)
   appraisal2-rubocop (~> 1.0, >= 1.0.8)
   benchmark (~> 0.5, >= 0.5.0)
   bundler-audit (~> 0.9.3)
   cgi (~> 0.5)
   combustion (~> 1.5)
-  debug (>= 1.11.2)
+  debug (>= 1.13.3)
+  duel (~> 0.5, >= 0.5.0)
   erb (~> 6.0, >= 6.0.7)
   gem_bench (~> 2.0, >= 2.0.8)
   gitmoji-regex (~> 2.0, >= 2.0.19)
   irb (~> 1.17)
-  kettle-changelog (~> 1.0, >= 1.0.29)
-  kettle-dev (~> 3.1, >= 3.1.49)
-  kettle-drift (~> 1.0, >= 1.0.25)
-  kettle-family (~> 1.3, >= 1.3.81)
-  kettle-jem (~> 8.0, >= 8.0.5)
-  kettle-soup-cover (~> 3.0, >= 3.0.22)
-  kettle-sponsors (~> 2.0, >= 2.0.6)
-  kettle-test (~> 2.0, >= 2.0.36)
+  kettle-changelog (~> 1.0, >= 1.0.30)
+  kettle-dev (~> 3.1, >= 3.1.50)
+  kettle-drift (~> 1.0, >= 1.0.26)
+  kettle-family (~> 1.3, >= 1.3.84)
+  kettle-jem (>= 7.1.28, < 9)
+  kettle-soup-cover (~> 3.0, >= 3.0.23)
+  kettle-sponsors (~> 2.0, >= 2.0.7)
+  kettle-test (~> 2.0, >= 2.0.37)
   kramdown (~> 2.6, >= 2.6.1)
   kramdown-parser-gfm (~> 1.1)
   mutex_m (~> 0.2)
@@ -773,7 +780,7 @@ DEPENDENCIES
   psych (< 5.3)
   railties (~> 8.0.0)
   rake (~> 13.0)
-  rbs (>= 4.3.0)
+  rbs (>= 4.4.0)
   reek (~> 6.6, >= 6.6.0)
   require_bench (~> 1.0, >= 1.0.6)
   rspec (>= 3)
@@ -788,6 +795,7 @@ DEPENDENCIES
   rubocop-ruby2_3 (~> 3.0, >= 3.0.7)
   ruby-progressbar (~> 1.13)
   sanitize_email!
+  stackprof (~> 0.2, >= 0.2.28)
   standard (~> 1.57, >= 1.57.0)
   stone_checksums (~> 1.0, >= 1.0.13)
   stringio (>= 3.2.0)
@@ -796,7 +804,7 @@ DEPENDENCIES
   webrick (~> 1.9)
   yaml-converter (~> 0.2, >= 0.2.10)
   yard (~> 0.9, >= 0.9.47)
-  yard-fence (~> 0.9, >= 0.9.13)
+  yard-fence (~> 0.9, >= 0.9.14)
   yard-galtzo (~> 0.1, >= 0.1.1)
   yard-junk (~> 0.1, >= 0.1.0)
   yard-lint (~> 1.15, >= 1.15.0)
@@ -857,9 +865,11 @@ CHECKSUMS
   dry-logic (1.6.1) sha256=3cea14d2108b62f1a99d20b993dff3a5c365136a3995202fd33d9a163baedd31
   dry-schema (1.17.0) sha256=404b448f4266998795b88edcd9f5dc51af798d8b3831cc6f60da5a1af8d5faa1
   dry-types (1.9.2) sha256=c52d3d6bdb0269fc299c44a7d9d5fcd736a63b393e2459b38728d9736b7df164
+  duel (0.5.0) sha256=910c474dd0f83d4a2966a19064271652ba9a671f0d136453056650a3d71a9e4d
   emoji_regex (15.0.0) sha256=a508b2c0bee561169564e0aec96085020c900520d335e5533fd8e78e59493829
   erb (6.1.0) sha256=23b3069b7da84f36519eb4a18f40bb8e79b98efa9afacdaaf19e39eff350037b
   erubi (1.13.1) sha256=a082103b0885dbc5ecf1172fede897f9ebdb745a4b97a5e8dc63953db1ee4ad9
+  fiddle (1.1.9) sha256=1caf25cf1d98005b30de44dc6a5f9db7b3bc599e880a30596b9ecdc1376904e2
   gem_bench (2.0.8) sha256=b7a46b3b5cda1949678d6375292137793fd620e1cbea8d843d55cc12b1289a40
   geom2d (0.5.0) sha256=8e96336f4fcddfe5d7858b225744f6198b271b87d5ad5063fe07d6c01efbfb98
   gitmoji-regex (2.0.19) sha256=c4b01f86e675cfc1a3e469c4cf42cf0d4f1d721c792f24ea4079639550eb07fe
@@ -947,7 +957,7 @@ CHECKSUMS
   rb_sys (0.9.130) sha256=7d486d99c1da02635515deaf9860fc5aea90bb4ab2589b2deec7fdc7d3548615
   rbs (4.4.0) sha256=4e33e5fb6735a0a0bae8acc726c34f0cc404c47dd0895ec27c0b317f59b5463a
   rbs-merge (8.0.6) sha256=4ec91f285f3829bb4c5ee8a42f6a5664608c2399a4a753459cb9e9d11cf259e9
-  rdoc (7.2.0) sha256=8650f76cd4009c3b54955eb5d7e3a075c60a57276766ebf36f9085e8c9f23192
+  rdoc (8.2.0) sha256=c5dd59a5bec8d5eb2fda9e1de9fa9613576039ee42eaf73d209e2fb6cc67d70c
   reek (6.6.0) sha256=5e55592c98adc7d4f6815d69e8783b6eab00797d3fdcbd0327c876ec3893c2fd
   regexp_parser (2.13.4) sha256=1d0547814f57e6f00946957bd0ca201bc42f42cfb08eee89df60998aedcd8a3b
   reline (0.8.0) sha256=20788797551cb692dfb7a6b7e2b7e4de8560f31ba96c13582b359c5851f59837
@@ -997,6 +1007,7 @@ CHECKSUMS
   simplecov-rcov (0.3.7) sha256=372f50bf6df6b6350b7d0c840f2f8bdabe021861a43c26877b747c9ac96139fc
   simplecov_lcov_formatter (0.9.0) sha256=4c1839bb31dcf7a8f7a6474c94ed228aa03b994e9dd5e1965e58b4121b049bed
   sorbet-runtime (0.6.13807) sha256=757f7b5c3960770d0762696497fc3ffedf2c4c9e8bf741698d163e8b0dd7d886
+  stackprof (0.2.28) sha256=4ec2ace02f386012b40ca20ef80c030ad711831f59511da12e83b34efb0f9a04
   standard (1.57.0) sha256=4a65ea92421fbaf77fb54da91e16093cf79b335b8f62c35aaa3dd714c8592858
   standard-custom (1.0.2) sha256=424adc84179a074f1a2a309bb9cf7cd6bfdb2b6541f20c6bf9436c0ba22a652b
   standard-performance (1.9.0) sha256=49483d31be448292951d80e5e67cdcb576c2502103c7b40aec6f1b6e9c88e3f2
@@ -1034,7 +1045,7 @@ CHECKSUMS
   yaml-converter (0.2.10) sha256=4a63ff3b9be2b3552fc22d262e0401650e266493076823adb79d391f713781b0
   yaml-merge (8.0.6) sha256=6006d46eb69f468461158f78ac8c1d4bd6edc3c858bc4d95a6d837fd77ebd986
   yard (0.9.47) sha256=5da92c42b3846ba34185dc70c78d3be5396d2d62f59521b59674e65a1c33af1f
-  yard-fence (0.9.13) sha256=24cfeaaa5e0e2f39c2dff1b1d9c0e3f8042e88621309b730884025587be1cda1
+  yard-fence (0.9.14) sha256=d3ad995abb0d23131fdeadb2ff5cee092f5217b8597729c117fcce1987f17814
   yard-galtzo (0.1.1) sha256=5e71cb7f301441a66a1b3fcb52d3f15896741ca64eef6d949c3fcd60cabfd1ac
   yard-junk (0.1.0) sha256=e85fe2ec1afa47313decd333447b53458cb1ed49b510b70015fdc3041a94bcdd
   yard-lint (1.15.0) sha256=e96da1b8cd052c5af09616db7729c7e9aa651a984c63ea322f55c9e422e52480

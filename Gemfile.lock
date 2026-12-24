@@ -10,7 +10,7 @@ GIT
 PATH
   remote: .
   specs:
-    sanitize_email (2.0.19)
+    sanitize_email (2.0.20)
       mail (~> 2.0)
       version_gem (~> 1.1, >= 1.1.19)
 
@@ -410,9 +410,6 @@ GEM
       ruby-merge (= 8.0.6)
       tree_haver (= 8.0.6)
       version_gem (~> 1.1, >= 1.1.19)
-    psych (5.2.6)
-      date
-      stringio
     psych-merge (8.0.6)
       ast-merge (= 8.0.6)
       tree_haver (= 8.0.6)
@@ -777,7 +774,6 @@ DEPENDENCIES
   mutex_m (~> 0.2)
   nomono (~> 1.1, >= 1.1.26)
   ostruct (~> 0.6, >= 0.6.1)
-  psych (< 5.3)
   railties (~> 8.0.0)
   rake (~> 13.0)
   rbs (>= 4.4.0)
@@ -940,7 +936,6 @@ CHECKSUMS
   prism (2.3.0-x86_64-linux-gnu) sha256=c8773b11d91c60c8dd93d5933fe964cea754b0450dfa968456fa559bb8653839
   prism (2.3.0-x86_64-linux-musl) sha256=e431e11aa598aef88563449db6f58bb60217634be1721f662af8d8a3e4d4261c
   prism-merge (8.0.6) sha256=086ecb81c6732b5d3ef9fac095e62705c50c0b15d60d4319ebdd6186a83019db
-  psych (5.2.6) sha256=814328aa5dcb6d604d32126a20bc1cbcf05521a5b49dbb1a8b30a07e580f316e
   psych-merge (8.0.6) sha256=5098e96481290dca7a45d47125ede6d451606d6c990a3c97a8ec9c0245766643
   public_suffix (7.1.0) sha256=065ce917c650e71ed3b79f29f950cc64bcec8bf360baf664e0d850a8f3d79db9
   racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
@@ -997,7 +992,7 @@ CHECKSUMS
   ruby_engine (2.0.3) sha256=ca2ae7def8cfcdc2bfb6a186d36d5d59c8b403245dc0256c3802b767fa278aaa
   ruby_version (1.0.3) sha256=5930f9950746b7e6c973184398ee364ee7440b170fef7922b9f5cdf317f1ccb5
   runtime_groups (0.1.7) sha256=3ee39b36fa0c560ad93ad608b3d422071e56f2aeaee58805df3acbd88f7b27df
-  sanitize_email (2.0.19)
+  sanitize_email (2.0.20)
   securerandom (0.4.1) sha256=cc5193d414a4341b6e225f0cb4446aceca8e50d5e1888743fac16987638ea0b1
   service_actor (3.9.4) sha256=e63b523630b9a7e62959b2a90113b08d2565b5de9c148557b281ef847c9539ce
   silent_stream (1.0.14) sha256=8b369bc114550e2e77db7a350a77ff3c01924ca704ce4aedb69f721682fee6e4

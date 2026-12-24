@@ -89,6 +89,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Security
 
+- Removed the stale `psych < 5.3` development dependency pin (added for EOL TruffleRuby < 3.3, no longer in CI); the pin forced psych 5.2.6, flagged by GHSA-cc8r-2g8f-7gh9, GHSA-g66p-mmhj-j648, and GHSA-jq8v-72r3-49jr (fixed in psych >= 5.5.4). Nothing else in the bundle requires psych, so it is no longer resolved at all.
+
 ## [2.0.19] - 2026-12-05
 
 - TAG: [v2.0.19][2.0.19t]
